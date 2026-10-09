@@ -1,0 +1,10 @@
+# Subject: Test Subject
+# Faculty: Professor XYZ
+# Room: CSE Lab 2
+# Date: 2026-10-09
+# Generated: 2026-10-09 00:08:47
+
+Roll Number,Student Name,Email,Department,Semester,Section,Entry Time,Exit Time,Status,Late Minutes,Early Exit Minutes
+TEST_42,Shreyash Mane,shreyashmane649@gmail.com,Computer Science,6,A,00:08:47,00:08:47,EARLY_EXIT,0,54
+TEST_43,Student Two,student2@college.edu,Computer Science,6,A,00:08:47,N/A,PRESENT,0,0
+TEST_44,Student Three,student3@college.edu,Computer Science,6,A,N/A,N/A,ABSENT,0,0
