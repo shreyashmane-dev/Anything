@@ -1,0 +1,610 @@
+========================================================================
+SOURCE: Exp-04_Framing_Bit_Stuffing/receiver_bit_destuffing.cpp
+========================================================================
+
+#include<iostream>
+using namespace std;
+
+int main() {
+
+int frame1[40];
+int frame2[20];
+
+int i, j=0, n;
+int counter=0;
+
+cout << "Enter the Frame Size               : ";
+cin >>n;
+
+cout<< "Enter the Number od bits for Frame2 : ";
+for(i=0; i<n; i++)
+{
+cin>>frame2[i];
+};
+
+for(i=0; i<n; i++)
+{
+
+if(frame2[i]==1)
+{
+counter++;
+frame1[j] = frame2[i];
+j++;
+}
+
+else
+{
+if(counter == 5)
+{
+counter = 0;
+continue; 
+}
+else
+{
+frame1[j] = frame2[i];
+j++;
+counter = 0;
+}
+ 
+}
+};
+for(j=0; j<n; j++)
+{
+cout<<"The Reciever bit frame is               : "<<frame1[j]<<"  ";
+};
+
+return 0;
+}
+
+========================================================================
+SOURCE: Exp-04_Framing_Bit_Stuffing/sender_bit_stuffing.cpp
+========================================================================
+
+#include<iostream>
+using namespace std;
+
+int main() {
+
+int frame1[20];
+int frame2[40];
+
+int i, j=0, n;
+int counter=0;
+
+cout << "Enter the Frame Size               : ";
+cin >>n;
+
+cout<< "Enter the Number od bits for Frame1 : ";
+for(i=0; i<n; i++)
+{
+cin>>frame1[i];
+};
+
+for(i=0; i<n; i++)
+{
+
+if(frame1[i]==1)
+{
+counter++;
+frame2[j] = frame1[i];
+j++;
+}
+
+else 
+{
+counter=0;
+frame2[j]=frame1[i];
+j++;
+}
+
+if (counter==5)
+{
+counter=0;
+frame2[j]=0;
+j++;
+}
+};
+for(j=0; j<n; j++)
+{
+cout<<"The stuffed bit frame is               : "<<frame2[j]<<" ";
+};
+
+return 0;
+}
+
+========================================================================
+SOURCE: Exp-05_Error_Correction_Hamming_Code/receiver_hamming_code.cpp
+========================================================================
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int c[11];
+
+    cout << "Enter the 11 bits (separated by spaces): ";
+    for (int i = 0; i < 11; i++) {
+        cin >> c[i];
+    }
+
+    int s1 = c[10] ^ c[8] ^ c[6] ^ c[4] ^ c[2] ^ c[0];
+    int s2 = c[9] ^ c[8] ^ c[5] ^ c[4] ^ c[1] ^ c[0];
+    int s4 = c[7] ^ c[6] ^ c[5] ^ c[4] ^ c[0];
+    int s8 = c[10] ^ c[2] ^ c[1] ^ c[0];
+
+    int syndrome = (s8 << 3) | (s4 << 2) | (s2 << 1) | s1;
+
+    if (syndrome >= 1 && syndrome <= 11) {
+        int t = 11 - syndrome;
+        c[t] = !c[t];
+    }
+
+    cout << "The original data is : ";
+    cout << c[0] << " " << c[1] << " " << c[2] << " " 
+         << c[4] << " " << c[5] << " " << c[6] << " " << c[8] << endl;
+
+    return 0;
+}
+
+========================================================================
+SOURCE: Exp-05_Error_Correction_Hamming_Code/sender_hamming_code.cpp
+========================================================================
+
+#include<iostream>
+using namespace std;
+
+int main() 
+{
+
+int d[7];
+int c[11];
+int i;
+cout<<"Enter the Bit : ";
+for(i=0; i<7; i++)
+{
+cin>>d[i];
+}
+
+c[0]=d[0];
+c[1]=d[1];
+c[2]=d[2];
+c[4]=d[3];
+c[5]=d[4];
+c[6]=d[5];
+c[8]=d[6];
+
+c[10]=c[8]^c[6]^c[4]^c[2]^c[0];
+c[9]=c[8]^c[5]^c[4]^c[1]^c[0];
+c[7]=c[6]^c[5]^c[4]^c[0];
+c[10]=c[2]^c[1]^c[0];
+cout<<"The codeword is : ";
+
+for(i=0; i<11; i++)
+{
+cout<<c[i]<<" ";
+}
+
+return 0;
+}
+
+========================================================================
+SOURCE: Exp-06_Stop_and_Wait_Protocol/stop_and_wait.cpp
+========================================================================
+
+#include<iostream>
+#include<cstdlib>
+#include<ctime>
+using namespace std;
+
+int main()
+{
+    int n, delay;
+    int timeout = 5;
+    srand(time(0));
+    
+    cout << "Enter the NO . of frames : ";
+    cin >> n;
+
+    int frames[n];
+    cout << "Enter the value for " << n << " Frame : ";
+    for(int i = 0; i < n; i++)
+    {
+        cin >> frames[i];
+    }
+    
+    for(int i = 0; i < n; i++)
+    {
+        while(1)
+        {
+            delay = rand() % 10;
+            cout << "\nSending Frame with value: " << frames[i] << endl;
+            cout << "Delay : " << delay << endl;
+            
+            if(timeout < delay)
+            {
+                cout << "Timeout" << endl;
+                
+                for(int j = 0; j < (delay - timeout); j++)
+                {
+                    cout << "Waiting....." << endl;
+                }
+                
+                cout << "Retransmitting frame with value: " << frames[i] << endl;
+            }
+            else
+            {
+                cout << "\nThe frame with value: " << frames[i] << " received" << endl;
+                
+                if(i + 1 < n) {
+                    cout << "The ACK for the next frame with the value : " << frames[i+1] << endl;
+                } else {
+                    cout << "The final ACK received successfully!" << endl;
+                }
+                break;
+            }
+        }
+    }
+    cout << "\nAll frames have successfully been sent!!!" << endl;
+    cout << "------End of the program------" << endl;
+}
+
+========================================================================
+SOURCE: Exp-07_Error_Detection_CRC/receiver_crc.cpp
+========================================================================
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int k, n, i, j;
+    
+    cout << "Enter the Number of Bits in Received Codeword : ";
+    cin >> k;
+    cout << "Enter the number of the divisor : ";
+    cin >> n;
+    
+    int recv[k];
+    int divisor[n];
+    
+    cout << "Enter the Received Codeword : ";
+    for(i = 0; i < k; i++) {
+        cin >> recv[i];
+    }
+    
+    cout << "Enter the Divisor : ";
+    for(j = 0; j < n; j++) {
+        cin >> divisor[j];
+    }
+    
+    for(i = 0; i <= k - n; i++) {
+        if(recv[i] == 1) {
+            for(j = 0; j < n; j++) {
+                recv[i + j] = recv[i + j] ^ divisor[j];
+            }
+        }
+    }
+    
+    int error = 0;
+    int original_msg_size = k - n + 1;
+    
+    for(i = original_msg_size; i < k; i++) {
+        if(recv[i] != 0) {
+            error = 1;
+            break;
+        }
+    }
+    
+    if(error == 1) {
+        cout << "Error is found in transmission!" << endl;
+    } else {
+        cout << "No error found. Data is correct." << endl;
+    }
+    
+    return 0;
+}
+
+========================================================================
+SOURCE: Exp-07_Error_Detection_CRC/sender_crc.cpp
+========================================================================
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+string xorData(string a, string b) {
+    string result = "";
+    for (int i = 1; i < b.length(); i++) {
+        if (a[i] == b[i])
+            result += "0";
+        else
+            result += "1";
+    }
+    return result;
+}
+
+string modulo2Div(string dividend, string divisor) {
+    int pick = divisor.length();
+    string tmp = dividend.substr(0, pick);
+    int n = dividend.length();
+    
+    while (pick < n) {
+        if (tmp[0] == '1') {
+            tmp = xorData(divisor, tmp) + dividend[pick];
+        } else {
+            string zeros = string(pick, '0');
+            tmp = xorData(zeros, tmp) + dividend[pick];
+        }
+        pick++;
+    }
+    
+    if (tmp[0] == '1') {
+        tmp = xorData(divisor, tmp);
+    } else {
+        string zeros = string(pick, '0');
+        tmp = xorData(zeros, tmp);
+    }
+    
+    return tmp;
+}
+
+int main() {
+    string data = "1010000";
+    string generator = "1011";
+    
+    cout << "Original Data: " << data << endl;
+    cout << "Generator Polynomial: " << generator << endl;
+    
+    int gen_len = generator.length();
+    string padded_data = data + string(gen_len - 1, '0');
+    cout << "Padded Data (with zeros): " << padded_data << endl;
+    
+    string remainder = modulo2Div(padded_data, generator);
+    cout << "Calculated CRC Remainder: " << remainder << endl;
+    
+    string codeword = data + remainder;
+    cout << "Final Transmitted Codeword: " << codeword << endl;
+    
+    return 0;
+}
+
+========================================================================
+SOURCE: Exp-08_IP_Address_Calculation/ip_address_calculation.cpp
+========================================================================
+
+#include<iostream>
+#include<cmath>
+using namespace std;
+
+int main()
+{
+	int a,b,c,d;
+	cout<<"Enter the IP address : ";
+	cin>>a>>b>>c>>d;
+	cout<<"The Ip Adress is     : "<<a<<"."<<b<<"."<<c<<"."<<d<<endl;
+	int mask[4];
+	int n;
+	if(a>=0&&a<=127)
+	{
+		cout<<"The IP Adress Belong to the Class A "<<endl;
+		mask[1]=255,mask[2]=0,mask[3]=0,mask[4]=0;
+		n=8;
+		
+		
+	}
+	else if(a>=128&&a<=191) {
+		cout<<"The IP Adress Belong to the Class B "<<endl;
+		mask[1]=255,mask[2]=255,mask[3]=0,mask[4]=0;
+		n=16;
+	}
+	else if(a>=192&&a<=223) {
+		cout<<"The IP Adress Belong to the Class C "<<endl;
+		mask[1]=255,mask[2]=255,mask[3]=255,mask[4]=0;
+	    n=24;
+    }
+else{
+	cout<<"Invalid IP adress!!1 OR it Belong to Class D or E"<<endl;
+}
+cout<<"The No. of adresses : "<<pow(2,32-n)<<endl;
+int ip[4]={a,b,c,d};
+int f[4];
+int l[4];
+for(int i=0;i<4;i++)
+{
+f[i]=ip[i]&mask[i];
+l[i]=ip[i] | (255^mask[i]);
+	
+}
+
+	cout<<"The First Adress is : "<<f[1]<<"."<<f[2]<<"."<<f[3]<<"."<<f[4]<<endl;
+	cout<<"The last Adress is : "<<l[1]<<"."<<l[2]<<"."<<l[3]<<"."<<l[4]<<endl;
+	
+
+
+ return 0;
+}
+
+========================================================================
+SOURCE: scripts/update_readme.py
+========================================================================
+
+#!/usr/bin/env python3
+"""
+update_readme.py
+
+Automated script for Computer Networks Lab repository:
+1. Scans root directory for experiment folders (Exp-01 to Exp-10).
+2. Generates direct clickable download links for each experiment.
+3. Formats table showing only Experiment Number and Experiment Title (clickable for download).
+4. Updates README.md automatically.
+"""
+
+import os
+import re
+import sys
+from pathlib import Path
+
+# Ensure UTF-8 output encoding for standard output on Windows
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+
+# Repository Metadata
+REPO_OWNER = "shreyashmane-dev"
+REPO_NAME = "computer-networks-lab"
+BRANCH = "main"
+RAW_BASE_URL = f"https://github.com/{REPO_OWNER}/{REPO_NAME}/raw/{BRANCH}"
+
+# Paths
+REPO_ROOT = Path(__file__).parent.parent.resolve()
+README_PATH = REPO_ROOT / "README.md"
+
+# Official Experiment Index (Names)
+EXPERIMENT_NAMES = {
+    "01": "Design and Configure a Simple Network Topology using Cisco Packet Tracer",
+    "02": "Configure Different Network Topologies using Cisco Packet Tracer",
+    "03": "Case Study of Networking Devices",
+    "04": "Implementation of Framing Methods – Bit Stuffing",
+    "05": "Implementation of Error Correction Code",
+    "06": "Implementation of Stop-and-Wait Protocol",
+    "07": "Implementation of Error Detection Code",
+    "08": "Implementation of C Program for IP Address Calculation",
+    "09": "Configuration of DHCP Server using Cisco Packet Tracer",
+    "10": "Simulation of FTP Working using Cisco Packet Tracer",
+    "11": "Simulation of ARP Working using Cisco Packet Tracer",
+}
+
+
+def natural_sort_key(s):
+    """Sort strings containing numbers naturally (e.g. Exp-01, Exp-02, Exp-10)."""
+    return [int(text) if text.isdigit() else text.lower() for text in re.split(r"(\d+)", str(s))]
+
+
+def clean_title_from_folder(folder_name: str, item_num: str) -> str:
+    """Format folder name into a clean title, preferring official index."""
+    if item_num in EXPERIMENT_NAMES:
+        return EXPERIMENT_NAMES[item_num]
+    cleaned = re.sub(r"^(Exp|Experiment|Lab)[\s\-_]*\d+[\s\-_]*", "", folder_name, flags=re.IGNORECASE)
+    cleaned = cleaned.replace("_", " ").strip()
+    return cleaned if cleaned else folder_name
+
+
+def scan_experiments(root_dir: Path):
+    """Scan root directory for experiment folders."""
+    experiments = []
+    ignored = {".git", ".github", "scripts", "__pycache__"}
+
+    for entry in root_dir.iterdir():
+        if not entry.is_dir() or entry.name in ignored or entry.name.startswith("."):
+            continue
+
+        # Check if folder starts with Exp
+        if not re.match(r"^(Exp|Experiment)", entry.name, re.IGNORECASE):
+            continue
+
+        folder_name = entry.name
+        match = re.search(r"(\d+)", folder_name)
+        item_num = match.group(1) if match else "0"
+        num_display = f"{int(item_num):02d}" if item_num.isdigit() else item_num
+        item_code = f"Exp-{num_display}"
+
+        # Clean up any accidental sub-README.md
+        sub_readme = entry / "README.md"
+        if sub_readme.exists():
+            try:
+                sub_readme.unlink()
+                print(f"[-] Removed sub-readme: {entry.name}/README.md")
+            except Exception:
+                pass
+
+        # Identify files inside folder
+        files = [f for f in entry.iterdir() if f.is_file()]
+        pkt_files = [f.name for f in files if f.suffix.lower() == ".pkt"]
+        cpp_files = [f.name for f in files if f.suffix.lower() == ".cpp"]
+        md_files = [f.name for f in files if f.suffix.lower() == ".md" and f.name.lower() != "readme.md"]
+
+        title = EXPERIMENT_NAMES.get(num_display, clean_title_from_folder(folder_name, num_display))
+
+        # Check for sender and receiver files
+        senders = [c for c in cpp_files if "sender" in c.lower()]
+        receivers = [c for c in cpp_files if "receiver" in c.lower()]
+        other_cpp = [c for c in cpp_files if c not in senders and c not in receivers]
+
+        # Construct clickable download entry
+        if pkt_files:
+            download_url = f"{RAW_BASE_URL}/{folder_name}/{pkt_files[0]}"
+            exp_entry = f"[{title}]({download_url})"
+        elif senders and receivers:
+            s_url = f"{RAW_BASE_URL}/{folder_name}/{senders[0]}"
+            r_url = f"{RAW_BASE_URL}/{folder_name}/{receivers[0]}"
+            exp_entry = f"{title} — [📥 Sender]({s_url}) • [📥 Receiver]({r_url})"
+        elif other_cpp:
+            c_url = f"{RAW_BASE_URL}/{folder_name}/{other_cpp[0]}"
+            exp_entry = f"[{title}]({c_url})"
+        elif md_files:
+            m_url = f"{folder_name}/{md_files[0]}"
+            exp_entry = f"[{title}]({m_url})"
+        else:
+            exp_entry = title
+
+        experiments.append({
+            "num": num_display,
+            "code": item_code,
+            "folder_name": folder_name,
+            "entry": exp_entry,
+        })
+
+    experiments.sort(key=lambda x: natural_sort_key(x["code"]))
+    return experiments
+
+
+def generate_table(experiments) -> str:
+    """Generate minimal markdown table with experiment number and clickable download link."""
+    if not experiments:
+        return "*No experiments found.*"
+
+    table_lines = [
+        "| # | Experiment |",
+        "| :---: | :--- |"
+    ]
+
+    for exp in experiments:
+        num = exp["num"]
+        entry = exp["entry"]
+        table_lines.append(f"| **{num}** | {entry} |")
+
+    return "\n".join(table_lines)
+
+
+def update_readme():
+    """Main function to update README.md."""
+    if not README_PATH.exists():
+        print(f"Error: {README_PATH} does not exist.")
+        return
+
+    experiments = scan_experiments(REPO_ROOT)
+    exp_count = len(experiments)
+    table_block = generate_table(experiments)
+
+    with open(README_PATH, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    # Replace EXPERIMENTS TABLE section
+    exp_table_pattern = r"(<!-- EXPERIMENTS_TABLE_START -->)(.*?)(<!-- EXPERIMENTS_TABLE_END -->)"
+    if re.search(exp_table_pattern, content, flags=re.DOTALL):
+        content = re.sub(
+            exp_table_pattern,
+            f"\\1\n{table_block}\n\\3",
+            content,
+            flags=re.DOTALL
+        )
+    else:
+        content += f"\n<!-- EXPERIMENTS_TABLE_START -->\n{table_block}\n<!-- EXPERIMENTS_TABLE_END -->\n"
+
+    with open(README_PATH, "w", encoding="utf-8") as f:
+        f.write(content)
+
+    print(f"Successfully updated README.md with {exp_count} experiments.")
+
+
+if __name__ == "__main__":
+    update_readme()
