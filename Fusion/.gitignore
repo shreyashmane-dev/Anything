@@ -1,0 +1,54 @@
+# Environment variables & secrets
+.env
+.env*.local
+*.cookies
+.fusion_bootstrap.json
+backend/.fusion_bootstrap.json
+
+# Database & runtime persistence
+*.sqlite3
+*.sqlite3*
+backend/data/
+data/*.sqlite3
+data/*.sqlite3-wal
+data/*.sqlite3-shm
+data/user_files/*
+!data/user_files/.gitkeep
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+.pytest_cache/
+
+# Node / Next.js artifacts
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Operating system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Temporary & Test Profiles
+scratch/
+temp-chrome*
+*.log
+coverage/
+.coverage
+.emergency_stop
+data/.emergency_stop
+data/runtime/
+.turbo/

@@ -1,0 +1,290 @@
+[
+  {
+    "category": "Core System",
+    "feature": "Health Check",
+    "test_performed": "GET /api/health",
+    "expected_result": "200 with status=online",
+    "actual_result": "200 {'status': 'online', 'application': 'FUSION-AI', 'version': '4.0.0', 'mode': 'local_first'}",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Security",
+    "feature": "Origin Validation",
+    "test_performed": "POST /api/conversations with untrusted origin",
+    "expected_result": "403 Forbidden",
+    "actual_result": "403 {'detail': 'Untrusted origin.'}",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Authentication",
+    "feature": "Guest Auth & Cookie",
+    "test_performed": "POST /api/auth/guest",
+    "expected_result": "200 with fusion_session cookie",
+    "actual_result": "Token: Z3Vlc3RfNj...",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "AI Provider",
+    "feature": "Builtin Provider Health",
+    "test_performed": "POST /api/settings/ai/test (builtin)",
+    "expected_result": "success=True with zero-dep engine",
+    "actual_result": "{'success': True, 'provider': 'builtin', 'message': 'Built-in deterministic heuristic rule engine is active and ready (zero external dependencies).', 'latency_ms': 0.1}",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "AI Provider",
+    "feature": "Ollama Connection Testing",
+    "test_performed": "POST /api/settings/ai/test (offline ollama)",
+    "expected_result": "success=False with honest error diagnostic",
+    "actual_result": "Ollama connection refused or unreachable: timed out",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "AI Provider",
+    "feature": "Live Ollama Inference",
+    "test_performed": "Local Ollama Daemon Execution",
+    "expected_result": "Active local Ollama service",
+    "actual_result": "Local Ollama daemon not running on port 11434 (FUSION_USE_OLLAMA=false)",
+    "status": "BLOCKED",
+    "details": "Requires local Ollama service started by operator."
+  },
+  {
+    "category": "AI Provider",
+    "feature": "OpenAI Key Validation",
+    "test_performed": "POST /api/settings/ai/test (remote without key)",
+    "expected_result": "error=MISSING_API_KEY",
+    "actual_result": "{'success': False, 'provider': 'openai_compatible', 'base_url': 'https://api.openai.com/v1', 'error': 'MISSING_API_KEY', 'message': 'API Key is required for remote OpenAI-compatible provider.'}",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "AI Provider",
+    "feature": "OpenAI 401 Rejection",
+    "test_performed": "POST /api/settings/ai/test (invalid remote key)",
+    "expected_result": "Honest rejection (UNAUTHORIZED_401 or network error)",
+    "actual_result": "UNAUTHORIZED_401: Authentication failed (401 Unauthorized): Please verify your API Key.",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "AI Provider",
+    "feature": "Live OpenAI Paid Inference",
+    "test_performed": "Remote OpenAI gpt-4o-mini completion",
+    "expected_result": "Active API response from OpenAI",
+    "actual_result": "FUSION_OPENAI_API_KEY not configured in environment",
+    "status": "BLOCKED",
+    "details": "Requires user to provide paid OpenAI API Key."
+  },
+  {
+    "category": "Conversations",
+    "feature": "Conversation Creation",
+    "test_performed": "POST /api/conversations",
+    "expected_result": "200 with new conversation id",
+    "actual_result": "Created: conv_f7675ddcde",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Conversations",
+    "feature": "Multi-turn Message 1 (EN)",
+    "test_performed": "POST /api/conversations/conv_f7675ddcde/messages",
+    "expected_result": "Assistant processes directive and opens calculator",
+    "actual_result": "Response: Opening Calculator.",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Conversations",
+    "feature": "Multi-turn Message 2 (MR)",
+    "test_performed": "POST /api/conversations/conv_f7675ddcde/messages",
+    "expected_result": "Assistant processes Marathi directive",
+    "actual_result": "Response: \u0924\u0941\u092e\u091a\u094d\u092f\u093e\u0938\u093e\u0920\u0940 \u0928\u094b\u091f\u092a\u0945\u0921 \u0909\u0918\u0921\u0924 \u0906\u0939\u0947.",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Conversations",
+    "feature": "Conversation History Retrieval",
+    "test_performed": "GET /api/conversations/conv_f7675ddcde",
+    "expected_result": "Returns 4 ordered messages (2 user, 2 assistant)",
+    "actual_result": "Count: 4",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Conversations",
+    "feature": "Conversation Deletion",
+    "test_performed": "DELETE /api/conversations/conv_f7675ddcde",
+    "expected_result": "200 with success=True",
+    "actual_result": "{'success': True, 'deleted_id': 'conv_f7675ddcde'}",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Memory",
+    "feature": "Memory Creation with Key",
+    "test_performed": "POST /api/memory/items (key parameter)",
+    "expected_result": "Memory item created with title=key",
+    "actual_result": "Created: mem_2ea6391402",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Memory",
+    "feature": "Memory Search & Query",
+    "test_performed": "GET /api/memory?query=Phoenix",
+    "expected_result": "Returns matching memory item",
+    "actual_result": "Found 1 matches",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Memory",
+    "feature": "Memory Item Update",
+    "test_performed": "PUT /api/memory/items/mem_2ea6391402",
+    "expected_result": "200 success=True",
+    "actual_result": "{'success': True, 'id': 'mem_2ea6391402'}",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Memory",
+    "feature": "Memory Item Deletion",
+    "test_performed": "DELETE /api/memory/items/mem_2ea6391402",
+    "expected_result": "200 success=True",
+    "actual_result": "{'success': True, 'deleted_id': 'mem_2ea6391402'}",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Security",
+    "feature": "User Data Isolation",
+    "test_performed": "Cross-user data access attempt by unauthenticated/foreign session",
+    "expected_result": "Access denied (401, 403, or 404)",
+    "actual_result": "Conv: 404, Mem: 404",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Specialists",
+    "feature": "SystemAutomationSpecialist",
+    "test_performed": "open_app allowed app + blocked unauthorized executable",
+    "expected_result": "Allowed app succeeds, unauthorized app blocked",
+    "actual_result": "Allowed: Successfully launched notepad.exe., Blocked: Application 'malicious.exe' is not in the authorized executable allowlist.",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Specialists",
+    "feature": "AndroidBridgeSpecialist",
+    "test_performed": "get_device_status execution",
+    "expected_result": "Bridge status returned",
+    "actual_result": "Android telemetry synchronized.",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Hardware",
+    "feature": "Physical Android ADB Device",
+    "test_performed": "Live physical phone communication via ADB bridge",
+    "expected_result": "Active connected physical phone",
+    "actual_result": "No physical Android phone currently connected via USB/Wi-Fi ADB",
+    "status": "BLOCKED",
+    "details": "Requires physical Android smartphone connected with USB debugging enabled."
+  },
+  {
+    "category": "Specialists",
+    "feature": "ProductivitySpecialist",
+    "test_performed": "create_reminder & get_daily_briefing",
+    "expected_result": "Reminder saved and briefing constructed",
+    "actual_result": "Briefing: You have 6 active agenda items....",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Specialists",
+    "feature": "MemorySpecialist",
+    "test_performed": "search_memory & get_recent_history",
+    "expected_result": "Search and history executed",
+    "actual_result": "History count: 0",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Specialists",
+    "feature": "ResearchComparisonSpecialist",
+    "test_performed": "compare_products execution",
+    "expected_result": "Comparison matrix generated",
+    "actual_result": "Comparative evaluation completed for 'General Comparison'.",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Specialists",
+    "feature": "QualityVerificationSpecialist",
+    "test_performed": "verify_result verification",
+    "expected_result": "Quality verification passes",
+    "actual_result": "All execution steps verified successfully without anomalies.",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Security",
+    "feature": "Sensitive Action Gate",
+    "test_performed": "Direct directive to send SMS without confirmation",
+    "expected_result": "Halts at pending_confirmation",
+    "actual_result": "Status: pending_confirmation, Prompt: Authorize execution of send_mobile_sms by AndroidBridgeSpecialist?",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Security",
+    "feature": "Sensitive Action Approval",
+    "test_performed": "Execute with confirmed_step_number=1",
+    "expected_result": "Step executes to completion",
+    "actual_result": "Status: completed",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Security",
+    "feature": "Emergency Stop Interlock",
+    "test_performed": "Trigger E-Stop, verify complete halt of Commander, reset E-Stop",
+    "expected_result": "Commander completely blocked while active, resumes upon reset",
+    "actual_result": "Blocked error: EMERGENCY_STOP_ACTIVE, Resumed status: completed",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Voice Subsystem",
+    "feature": "English Speech Synthesis",
+    "test_performed": "POST /api/voice/tts (EN)",
+    "expected_result": "200 with non-empty audio/wav binary stream",
+    "actual_result": "Size: 110256 bytes",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Voice Subsystem",
+    "feature": "Marathi Speech Synthesis",
+    "test_performed": "POST /api/voice/tts (MR)",
+    "expected_result": "200 with non-empty audio/wav binary stream",
+    "actual_result": "Size: 24768 bytes",
+    "status": "PASS",
+    "details": ""
+  },
+  {
+    "category": "Hardware",
+    "feature": "Live Microphone Capture",
+    "test_performed": "Browser Web Audio API microphone stream",
+    "expected_result": "Physical audio hardware stream captured",
+    "actual_result": "Headless test harness does not possess an active physical microphone input device",
+    "status": "BLOCKED",
+    "details": "Requires user to test in desktop browser with actual microphone."
+  }
+]

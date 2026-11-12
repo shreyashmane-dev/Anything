@@ -1,0 +1,540 @@
+{
+  "total_api_endpoints": 79,
+  "api_endpoints": [
+    {
+      "module": "agents.py",
+      "method": "GET",
+      "path": "/api/agents"
+    },
+    {
+      "module": "agents.py",
+      "method": "GET",
+      "path": "/api/agents/status"
+    },
+    {
+      "module": "agents.py",
+      "method": "GET",
+      "path": "/api/agents-status"
+    },
+    {
+      "module": "agents.py",
+      "method": "POST",
+      "path": "/api/chat"
+    },
+    {
+      "module": "agents.py",
+      "method": "POST",
+      "path": "/api/confirm"
+    },
+    {
+      "module": "auth.py",
+      "method": "GET",
+      "path": "/api/auth/status"
+    },
+    {
+      "module": "auth.py",
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "module": "auth.py",
+      "method": "POST",
+      "path": "/api/auth/register"
+    },
+    {
+      "module": "auth.py",
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "module": "auth.py",
+      "method": "POST",
+      "path": "/api/auth/logout"
+    },
+    {
+      "module": "auth.py",
+      "method": "POST",
+      "path": "/api/auth/guest"
+    },
+    {
+      "module": "automation.py",
+      "method": "POST",
+      "path": "/api/automation/record/start"
+    },
+    {
+      "module": "automation.py",
+      "method": "POST",
+      "path": "/api/automation/record/step"
+    },
+    {
+      "module": "automation.py",
+      "method": "POST",
+      "path": "/api/automation/record/stop"
+    },
+    {
+      "module": "automation.py",
+      "method": "GET",
+      "path": "/api/automation/workflows"
+    },
+    {
+      "module": "automation.py",
+      "method": "POST",
+      "path": "/api/automation/workflows/{workflow_id}/replay"
+    },
+    {
+      "module": "companion.py",
+      "method": "GET",
+      "path": "/api/android/devices"
+    },
+    {
+      "module": "companion.py",
+      "method": "POST",
+      "path": "/api/android/pairing/qr"
+    },
+    {
+      "module": "companion.py",
+      "method": "POST",
+      "path": "/api/desktop/launch"
+    },
+    {
+      "module": "conversations.py",
+      "method": "GET",
+      "path": "/api/conversations"
+    },
+    {
+      "module": "conversations.py",
+      "method": "POST",
+      "path": "/api/conversations"
+    },
+    {
+      "module": "conversations.py",
+      "method": "GET",
+      "path": "/api/conversations/{conversation_id}"
+    },
+    {
+      "module": "conversations.py",
+      "method": "POST",
+      "path": "/api/conversations/{conversation_id}/messages"
+    },
+    {
+      "module": "conversations.py",
+      "method": "DELETE",
+      "path": "/api/conversations/{conversation_id}"
+    },
+    {
+      "module": "files.py",
+      "method": "GET",
+      "path": "/api/files/list"
+    },
+    {
+      "module": "files.py",
+      "method": "POST",
+      "path": "/api/files/folder"
+    },
+    {
+      "module": "files.py",
+      "method": "POST",
+      "path": "/api/files/upload"
+    },
+    {
+      "module": "files.py",
+      "method": "GET",
+      "path": "/api/files/download"
+    },
+    {
+      "module": "files.py",
+      "method": "GET",
+      "path": "/api/files/preview"
+    },
+    {
+      "module": "files.py",
+      "method": "POST",
+      "path": "/api/files/rename"
+    },
+    {
+      "module": "files.py",
+      "method": "POST",
+      "path": "/api/files/delete"
+    },
+    {
+      "module": "files.py",
+      "method": "POST",
+      "path": "/api/files/open"
+    },
+    {
+      "module": "memory.py",
+      "method": "GET",
+      "path": "/api/memory"
+    },
+    {
+      "module": "memory.py",
+      "method": "GET",
+      "path": "/api/memory/items"
+    },
+    {
+      "module": "memory.py",
+      "method": "POST",
+      "path": "/api/memory"
+    },
+    {
+      "module": "memory.py",
+      "method": "POST",
+      "path": "/api/memory/items"
+    },
+    {
+      "module": "memory.py",
+      "method": "PUT",
+      "path": "/api/memory/items/{memory_id}"
+    },
+    {
+      "module": "memory.py",
+      "method": "DELETE",
+      "path": "/api/memory/items/{memory_id}"
+    },
+    {
+      "module": "memory.py",
+      "method": "GET",
+      "path": "/api/memory/search"
+    },
+    {
+      "module": "memory.py",
+      "method": "GET",
+      "path": "/api/memory/history"
+    },
+    {
+      "module": "memory.py",
+      "method": "DELETE",
+      "path": "/api/memory/{item_id}"
+    },
+    {
+      "module": "notifications.py",
+      "method": "GET",
+      "path": "/api/notifications"
+    },
+    {
+      "module": "notifications.py",
+      "method": "GET",
+      "path": "/api/notifications/unread-count"
+    },
+    {
+      "module": "notifications.py",
+      "method": "POST",
+      "path": "/api/notifications/{notification_id}/read"
+    },
+    {
+      "module": "notifications.py",
+      "method": "POST",
+      "path": "/api/notifications/read_all"
+    },
+    {
+      "module": "notifications.py",
+      "method": "DELETE",
+      "path": "/api/notifications/{notification_id}"
+    },
+    {
+      "module": "notifications.py",
+      "method": "DELETE",
+      "path": "/api/notifications/clear"
+    },
+    {
+      "module": "productivity.py",
+      "method": "GET",
+      "path": "/api/productivity/briefing"
+    },
+    {
+      "module": "productivity.py",
+      "method": "GET",
+      "path": "/api/productivity/items"
+    },
+    {
+      "module": "productivity.py",
+      "method": "POST",
+      "path": "/api/productivity/reminders"
+    },
+    {
+      "module": "productivity.py",
+      "method": "POST",
+      "path": "/api/productivity/notes"
+    },
+    {
+      "module": "research.py",
+      "method": "POST",
+      "path": "/api/research/query"
+    },
+    {
+      "module": "research.py",
+      "method": "GET",
+      "path": "/api/research/saved"
+    },
+    {
+      "module": "research.py",
+      "method": "GET",
+      "path": "/api/research/history"
+    },
+    {
+      "module": "research.py",
+      "method": "DELETE",
+      "path": "/api/research/{record_id}"
+    },
+    {
+      "module": "security.py",
+      "method": "GET",
+      "path": "/api/security/status"
+    },
+    {
+      "module": "security.py",
+      "method": "POST",
+      "path": "/api/security/emergency_stop"
+    },
+    {
+      "module": "security.py",
+      "method": "POST",
+      "path": "/api/security/reset_emergency_stop"
+    },
+    {
+      "module": "security.py",
+      "method": "GET",
+      "path": "/api/security/audit_logs"
+    },
+    {
+      "module": "security.py",
+      "method": "GET",
+      "path": "/api/security/audit_logs/verify"
+    },
+    {
+      "module": "settings.py",
+      "method": "GET",
+      "path": "/api/settings"
+    },
+    {
+      "module": "settings.py",
+      "method": "POST",
+      "path": "/api/settings"
+    },
+    {
+      "module": "settings.py",
+      "method": "GET",
+      "path": "/api/settings/profile"
+    },
+    {
+      "module": "settings.py",
+      "method": "POST",
+      "path": "/api/settings/profile"
+    },
+    {
+      "module": "storage.py",
+      "method": "GET",
+      "path": "/api/settings/storage"
+    },
+    {
+      "module": "storage.py",
+      "method": "POST",
+      "path": "/api/settings/storage/validate"
+    },
+    {
+      "module": "storage.py",
+      "method": "POST",
+      "path": "/api/settings/storage/migrate"
+    },
+    {
+      "module": "storage.py",
+      "method": "GET",
+      "path": "/api/settings/storage/backups"
+    },
+    {
+      "module": "storage.py",
+      "method": "POST",
+      "path": "/api/settings/storage/backup"
+    },
+    {
+      "module": "storage.py",
+      "method": "POST",
+      "path": "/api/settings/storage/restore"
+    },
+    {
+      "module": "tasks.py",
+      "method": "GET",
+      "path": "/api/tasks"
+    },
+    {
+      "module": "tasks.py",
+      "method": "POST",
+      "path": "/api/tasks/retry"
+    },
+    {
+      "module": "tasks.py",
+      "method": "POST",
+      "path": "/api/tasks/cancel"
+    },
+    {
+      "module": "voice.py",
+      "method": "GET",
+      "path": "/api/voice/config"
+    },
+    {
+      "module": "voice.py",
+      "method": "POST",
+      "path": "/api/voice/stt"
+    },
+    {
+      "module": "voice.py",
+      "method": "POST",
+      "path": "/api/voice/tts"
+    },
+    {
+      "module": "windows.py",
+      "method": "GET",
+      "path": "/api/windows/status"
+    },
+    {
+      "module": "windows.py",
+      "method": "GET",
+      "path": "/api/windows/apps"
+    },
+    {
+      "module": "windows.py",
+      "method": "POST",
+      "path": "/api/windows/launch"
+    }
+  ],
+  "specialists": [
+    {
+      "file": "android.py",
+      "class": "AndroidBridgeSpecialist"
+    },
+    {
+      "file": "automation.py",
+      "class": "SystemAutomationSpecialist"
+    },
+    {
+      "file": "memory.py",
+      "class": "MemorySpecialist"
+    },
+    {
+      "file": "productivity.py",
+      "class": "ProductivitySpecialist"
+    },
+    {
+      "file": "research.py",
+      "class": "ResearchComparisonSpecialist"
+    },
+    {
+      "file": "verification.py",
+      "class": "QualityVerificationSpecialist"
+    }
+  ],
+  "components": [
+    {
+      "name": "AboutPanel.tsx",
+      "path": "components/AboutPanel.tsx"
+    },
+    {
+      "name": "AgentStatusPanel.tsx",
+      "path": "components/AgentStatusPanel.tsx"
+    },
+    {
+      "name": "AndroidPanel.tsx",
+      "path": "components/AndroidPanel.tsx"
+    },
+    {
+      "name": "AutomationPanel.tsx",
+      "path": "components/AutomationPanel.tsx"
+    },
+    {
+      "name": "ChatPanel.tsx",
+      "path": "components/ChatPanel.tsx"
+    },
+    {
+      "name": "ComparisonDashboard.tsx",
+      "path": "components/ComparisonDashboard.tsx"
+    },
+    {
+      "name": "FileManagerPanel.tsx",
+      "path": "components/FileManagerPanel.tsx"
+    },
+    {
+      "name": "MemoryPanel.tsx",
+      "path": "components/MemoryPanel.tsx"
+    },
+    {
+      "name": "NotificationsPanel.tsx",
+      "path": "components/NotificationsPanel.tsx"
+    },
+    {
+      "name": "ProductivityPanel.tsx",
+      "path": "components/ProductivityPanel.tsx"
+    },
+    {
+      "name": "ProfilePanel.tsx",
+      "path": "components/ProfilePanel.tsx"
+    },
+    {
+      "name": "ResearchPanel.tsx",
+      "path": "components/ResearchPanel.tsx"
+    },
+    {
+      "name": "SecurityPanel.tsx",
+      "path": "components/SecurityPanel.tsx"
+    },
+    {
+      "name": "SettingsPanel.tsx",
+      "path": "components/SettingsPanel.tsx"
+    },
+    {
+      "name": "TaskHistoryPanel.tsx",
+      "path": "components/TaskHistoryPanel.tsx"
+    },
+    {
+      "name": "TasksPanel.tsx",
+      "path": "components/TasksPanel.tsx"
+    },
+    {
+      "name": "VoiceAssistantPanel.tsx",
+      "path": "components/VoiceAssistantPanel.tsx"
+    },
+    {
+      "name": "WindowsCompanionPanel.tsx",
+      "path": "components/WindowsCompanionPanel.tsx"
+    },
+    {
+      "name": "AuthenticationScreen.tsx",
+      "path": "components/auth/AuthenticationScreen.tsx"
+    },
+    {
+      "name": "FusionHolographicCore.tsx",
+      "path": "components/core/FusionHolographicCore.tsx"
+    },
+    {
+      "name": "CollapsibleSidebar.tsx",
+      "path": "components/hud/CollapsibleSidebar.tsx"
+    },
+    {
+      "name": "CommandTransceiver.tsx",
+      "path": "components/hud/CommandTransceiver.tsx"
+    },
+    {
+      "name": "TacticalDock.tsx",
+      "path": "components/hud/TacticalDock.tsx"
+    },
+    {
+      "name": "TacticalHeader.tsx",
+      "path": "components/hud/TacticalHeader.tsx"
+    }
+  ],
+  "tables": [
+    "users",
+    "sessions",
+    "conversations",
+    "messages",
+    "task_executions",
+    "task_steps",
+    "workflows",
+    "devices",
+    "productivity_items",
+    "audit_logs",
+    "memories",
+    "notifications",
+    "research_records",
+    "user_settings"
+  ]
+}
